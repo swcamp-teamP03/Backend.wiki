@@ -2,6 +2,7 @@
 erDiagram
         User ||--o{ CustomerGroup : ""
         User ||--o{ CopyGroup : ""
+	CustomerGroup  ||--o{ GroupProperty : ""
 	CustomerGroup ||--|| ExcelFile : ""
 	ExcelFile ||--o{ ExcelData : ""
 	CopyGroup ||--o{ GptCopy : ""
@@ -19,6 +20,12 @@ erDiagram
 		LocalDateTime dateStart "?"
 		LocalDateTime dateEnd "?"
 		LocalDateTime createdAt
+	}
+	GroupProperty {
+		Long groupPropertyId PK
+		Long customerGroupId FK
+		String propertyName
+		String propertyValue
 	}
 	ExcelFile {
 		Long excelFileId PK
