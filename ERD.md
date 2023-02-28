@@ -1,6 +1,8 @@
 ```mermaid
 erDiagram
-	Group ||--|| ExcelFile : ""
+        User ||--o{ CustomerGroup : ""
+        User ||--o{ CopyGroup : ""
+	CustomerGroup ||--|| ExcelFile : ""
 	ExcelFile ||--o{ ExcelData : ""
 	CopyGroup ||--o{ GptCopy : ""
 	User {
@@ -8,8 +10,9 @@ erDiagram
 		String username
 		String password
 	}
-	Group {
-		Long groupId PK
+	CustomerGroup {
+		Long customerGroupId PK
+                Long userId FK
 		Long excelId FK
 		String groupName
 		Boolean likeCheck
@@ -30,6 +33,7 @@ erDiagram
 	}
 	CopyGroup {
 		Long copyGroupId PK
+                Long userId FK
 		String copyGroupName
 		String tag
 		String brandName
