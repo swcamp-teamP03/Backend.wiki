@@ -14,7 +14,6 @@ erDiagram
 	CustomerGroup {
 		Long customerGroupId PK
                 Long userId FK
-		Long excelId FK
 		String groupName
 		Boolean likeCheck
 		LocalDateTime dateStart "?"
@@ -29,7 +28,10 @@ erDiagram
 	}
 	ExcelFile {
 		Long excelFileId PK
-		String excelFileName
+		Long customerGroupId FK
+		String excelFileOrgName
+		String excelFileSavedName
+		String excelFileSavedPath
 		String excelFileSize
 		LocalDateTime createdAt
 	}
