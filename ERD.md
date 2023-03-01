@@ -2,7 +2,7 @@
 erDiagram
         User ||--o{ CustomerGroup : ""
         User ||--o{ CopyGroup : ""
-	CustomerGroup  ||--o{ GroupProperty : ""
+	CustomerGroup  ||--o{ CustomerGroupProperty : ""
 	CustomerGroup ||--|| ExcelFile : ""
 	ExcelFile ||--o{ ExcelData : ""
 	CopyGroup ||--o{ GptCopy : ""
