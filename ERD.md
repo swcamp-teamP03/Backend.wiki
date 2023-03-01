@@ -15,13 +15,13 @@ erDiagram
 		Long customerGroupId PK
                 Long userId FK
 		String groupName
-		Boolean likeCheck
+		Boolean favorite
 		LocalDateTime dateStart "?"
 		LocalDateTime dateEnd "?"
 		LocalDateTime createdAt
 	}
-	GroupProperty {
-		Long groupPropertyId PK
+        CustomerGroupProperty {
+		Long customerGroupPropertyId PK
 		Long customerGroupId FK
 		String propertyName
 		String propertyValue
@@ -49,7 +49,7 @@ erDiagram
 		String productName
 		String keyword
 		String type
-		Boolean likeCheck
+		Boolean favorite
 		Integer createCount
 		Integer copyLength
 	}
